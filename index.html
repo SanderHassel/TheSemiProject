@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semi software showcase</title>
+<meta name="claude:search" content="A showcase of the fan-made Tesla Semi software for Space Engineers, by Hassel. A black opening screen holds both truck screens in a short drive. Below: the left screen in seven states, navigation with a new road being saved and a map you can turn, a long trip where the truck plans its own charging stop, Long Range against Standard Range, energy, sleep, fleet screens, trucks sharing roads, privacy, service mode, commands, a cab with two working screens to drive yourself, and a link to the Discord server. Blue, white and red with black screens. A product page or feature tour.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#111316,#f1f2f4);--soft:light-dark(#50565e,#a9afb8);--line:light-dark(#d9dce0,#34383e);--blue:#1a5fd0;--red:#a3140f;--link:light-dark(#1a5fd0,#7fb0ff)}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#111316;--soft:#50565e;--line:#d9dce0;--link:#1a5fd0}@media(prefers-color-scheme:dark){:root{--bg:#15171a;--ink:#f1f2f4;--soft:#a9afb8;--line:#34383e;--link:#7fb0ff}}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:20px;line-height:1.2}
+p{margin:0;max-width:62ch}img,canvas{display:block;width:100%;height:auto;background:#000}
+.band{padding:clamp(48px,7vw,96px) max(16px,calc((100vw - 1240px)/2),4vw)}
+.head{display:grid;gap:14px;margin-bottom:clamp(24px,3vw,40px)}
+.blue{background:var(--blue);color:#fff}.red{background:var(--red);color:#fff}
+.shot{display:block;width:100%;padding:clamp(5px,.8vw,10px);border:0;border-radius:12px;background:#0a0b0c;box-shadow:inset 0 0 0 1px #3b3f45;cursor:zoom-in}
+.shot img,.shot canvas{border-radius:4px}.shot.live{cursor:pointer}.shot.live canvas{aspect-ratio:1/1.1244}figure{margin:0}figcaption{margin-top:14px;display:grid;gap:6px}
+code{font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}:focus-visible{outline:3px solid #ff5a4f;outline-offset:3px}
+.hold{min-height:44px;min-width:110px;padding:0 20px;border-radius:5px;border:1px solid #8a9099;background:none;cursor:pointer}.new .hold{margin-top:20px;border-color:#fff9}.fnote{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:#000;color:#fff;overflow:hidden}
+.hero nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px max(16px,2.4vw);font-size:15px;font-weight:500}
+.hero nav a{color:inherit;text-decoration:none;padding:9px 13px;border-radius:5px;white-space:nowrap}.hero nav a:hover{background:#ffffff24}
+.hero nav b{font:600 18px "Inter Tight",Inter,sans-serif}.hero nav div{display:flex}
+.name{position:relative;z-index:1;text-align:center;padding:clamp(18px,2.6vw,38px) 16px clamp(18px,2.4vw,34px);display:grid;gap:10px;justify-items:center}
+.name h1{font-size:clamp(46px,6vw,76px);font-weight:600}.name p{font-size:clamp(16px,1.5vw,20px);color:#d6d8db}
+.cab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4vw,36px);width:min(1160px,94vw,max(680px,calc((100svh - 330px)*2)));margin:auto;perspective:1700px;position:relative}
+.cab::before{content:"";position:absolute;inset:-6% -30% -30%;background:radial-gradient(closest-side,#2c3036,#000);z-index:0}
+.scr{position:relative;z-index:1;padding:clamp(5px,.8vw,11px);border-radius:16px;background:#050506;box-shadow:0 0 0 1px #5a5f67,0 0 0 4px #17191c,0 30px 50px #000}
+.scr.l{transform:rotateY(9deg)}.scr.r{transform:rotateY(-9deg)}.scr canvas{border-radius:6px;aspect-ratio:1}
+.facts{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:min(1000px,92vw);margin:clamp(26px,3.4vw,46px) auto 0;padding:0;text-align:center}
+.facts dt{font:600 clamp(24px,2.7vw,34px)/1.1 "Inter Tight",Inter,sans-serif}.facts dd{margin:6px 0 0;font-size:15px;color:#c3c7cc}.facts{border:0}.facts div{display:block!important;border:0!important;padding:0!important}
+.under{position:relative;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:center;padding:clamp(24px,3vw,38px) 16px clamp(28px,3.4vw,44px);font-size:14px;color:#aeb3ba}
+.under button{min-height:44px;min-width:170px;padding:0 24px;border-radius:5px;border:1px solid #6a7078;background:none;color:#fff;font-weight:600;cursor:pointer}.under .go{min-height:44px;min-width:170px}
+@media(max-width:900px){.hero nav div{display:none}.hero nav{justify-content:center}}
+@media(max-width:600px){.cab{grid-template-columns:minmax(0,1fr);gap:16px;width:94vw}.cab .r{order:-1}.scr.l,.scr.r{transform:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero">
+<nav aria-label="Sections"><b>Hassel</b><div><a href="#screen">Screen</a><a href="#navigation">Navigation</a><a href="#charging">Charging</a><a href="#range">Range</a><a href="#energy">Energy</a><a href="#service">Service</a><a href="#fleet">Fleet</a><a href="#cmdS">Commands</a><a href="#try">Try it</a><a href="#get">Get it</a></div><span style="padding:9px 0">The Semi Project</span></nav>
+<div class="name"><h1>Semi</h1><p>Tesla-style software for Space Engineers</p></div>
+<div class="cab" id="cab">
+<div class="scr l"><canvas id="vl" role="img" aria-label="The left screen during the drive: speed, power, gear, suspension, tires and the next turn"></canvas></div>
+<div class="scr r"><canvas id="vr" role="img" aria-label="The right screen during the drive: the map follows a blue route through a junction"></canvas></div>
+</div>
+<dl class="facts"><div><dt>260 km</dt><dd>Long Range, fully loaded at 155 t</dd></div><div><dt>170 km</dt><dd>Standard Range, fully loaded at 155 t</dd></div><div><dt>1 drive</dt><dd>and a road is on the map</dd></div><div><dt>2 screens</dt><dd>one for the truck, one for the road, you in the center</dd></div></dl>
+<div class="under"><a class="go" href="https://discord.gg/yZ72zbNhgD" target="_blank" rel="noopener">Join the Discord</a><button id="play" type="button">Pause</button></div>
+</header>
+
+<style>
+.view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pick button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:none;cursor:pointer}
+.pick [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#say{min-height:8.5em}#say h3{margin-bottom:8px;font-size:26px}
+dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+@media(max-width:820px){.view{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){dl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="screen"><div class="head"><h2>The left screen is the truck</h2><p>Speed, gear, power and everything you can switch. It changes with what the truck is doing, so pick a moment.</p></div>
+<div class="view"><button class="shot" type="button"><img id="state" src="parkL.webp" width="1024" height="1024" alt="Left screen, parked"></button>
+<div><div class="pick" id="pick" role="group" aria-label="Moments"></div><div id="say" aria-live="polite"><h3>Parked</h3><p>Parking brake engaged, trailer latched. The next turn is already waiting beside the speed.</p></div>
+<dl><div><dt>EDA and TDA</dt><dd>The rear axle always drives. The middle one clutches in for launches, steep grades, braking and reverse.</dd></div>
+<div><dt>Parking brake</dt><dd>Hold Space for 3 seconds at a standstill and it sets itself.</dd></div>
+<div><dt>Hill Hold</dt><dd>Stop on a grade and the brakes hold until you press W or S.</dd></div>
+<div><dt>Light and brake test</dt><dd>A walk-around of every light, and the drive wheels pushing against the parking brake.</dd></div>
+<div><dt>Tires and axles</dt><dd>The health of each wheel, and an estimated weight on each axle.</dd></div></dl></div></div>
+</section>
+
+<style>.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band blue" id="navigation"><div class="head"><h2>It learns the roads by driving them</h2><p>There is no map to download. Drive a road once and it is on the map; name a place and you can navigate to it.</p></div>
+<style>.new{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(40px,5vw,72px)}.new .shot{cursor:default}.new canvas{border-radius:4px;aspect-ratio:900/1012}.new h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}.new ol{list-style:none;margin:22px 0;padding:0}.new li{padding:14px 0;border-top:1px solid #fff6;display:grid;gap:3px}.new li b{font-weight:600;font-size:18px}.new li code{font-size:17px;font-weight:600}.new small{font-size:15px}@media(max-width:820px){.new{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="new"><div class="shot"><canvas id="vn" role="img" aria-label="The truck leaves the road and drives over empty ground. The command nav:save:New Mine is typed and the road it drove appears on the map. Then nav:charger is typed, and the map zooms out to a blue route along the new road to the Supercharger. The map zooms in again and turns as the truck turns round and drives off along the route."></canvas></div>
+<div><h3>From no road to a route in two commands</h3><p>The truck leaves the road and crosses ground the map knows nothing about.</p><ol><li><b>Drive there</b><span>The map stays empty around the truck.</span></li><li><code>nav:save:New Mine</code><span>The drive becomes a road, joined to the ones it already knew, and the place gets a name.</span></li><li><code>nav:charger</code><span>The map zooms out and shows the way back along the new road to the nearest Supercharger.</span></li><li><b>Set off</b><span>The map zooms in again and turns with the truck, which leaves New Mine behind it.</span></li></ol><p><small>Here road recording is off (<code>nav:track:off</code>), so a road is only kept when you save a place. With recording on, the road is drawn as you drive.</small></p><button id="nB" class="hold" type="button">Pause</button></div></div>
+<style>@media(min-width:821px){.under-map{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}.under-map .hold{margin-top:16px}#ugL{margin:18px 0 0}#ugL li{padding:0;display:block}#ugL button{display:block;width:100%;min-height:44px;padding:8px 0;border:0;background:none;text-align:left;cursor:pointer;font-weight:600;font-size:18px;opacity:.72}#ugL button code{font-size:17px;font-weight:600}#ugL button:hover,#ugL .on button{opacity:1}#ugL span{display:none;padding:0 0 14px}#ugL .on span{display:block}#ugT{min-height:690px}@media(max-width:820px){#ugT{min-height:0}#ugL{min-height:600px}.under-map .shot{order:-1}}</style>
+<div class="new under-map"><div id="ugT"><h3>Under the map</h3><p>The same kind of drive, with the map faded away so you can see what the script works with. Press a step to go to it.</p><ol id="ugL">
+<li><button type="button" aria-expanded="false">It notes where you are</button><span>Every 30 m the script writes down one position, three numbers. Nothing is on the map yet, and nothing is saved.</span></li>
+<li><button type="button" aria-expanded="false">The notes make a draft</button><span>One point about every 60 m is enough to follow the road. The line is see-through because it isn't active: you can't navigate on it yet.</span></li>
+<li><button type="button" aria-expanded="false">Not saved, not kept</button><span>A drive you don't save never reaches the map and takes no room in the save file. The notes are gone when the world is loaded again.</span></li>
+<li><button type="button" aria-expanded="false">Another try, another way</button><span>Back on the road the map knows, with the first drive forgotten. This time the truck leaves the road in the other direction, and makes new notes.</span></li>
+<li><button type="button" aria-expanded="false"><code>nav:save:New Mine</code></button><span>Now the draft becomes a real road, tied to the ones the map already had. Arriving at a place or charging saves the drive too. It costs about 0.8 kB a kilometer.</span></li>
+<li><button type="button" aria-expanded="false">Every drive makes it more exact</button><span>Drive it again and each point moves towards where you really drove, an average of your latest drives. The script only looks in the squares around the truck, so finding the road is just as quick on a big map.</span></li>
+<li><button type="button" aria-expanded="false">The road you use grows</button><span>Two roads go to New Mine. The one you drive gets wider and brighter for up to ten drives, and the navigation prefers roads you drive often. The other stays thin, but it is never removed by itself.</span></li>
+<li><button type="button" aria-expanded="false"><code>nav:remove:here</code></button><span>For a road that shouldn't be there: stand on it and run this. Every road within 200 m of the truck goes, also the good ones, so keep away from those. For a longer road, drive on and run it again.</span></li>
+<li><button type="button" aria-expanded="false"><code>nav:remove:latest</code></button><span>Takes the whole newest road, wherever you are. Trucks that got a removed road from you lose it too, and it only comes back if you drive it and save it again.</span></li></ol><button id="ugB" class="hold" type="button">Pause</button></div>
+<div class="shot"><canvas id="ug" role="img" aria-label="The map fades until only a grid, the truck and its path are left. Small notes appear behind the truck and are tied together by a see-through line. Without saving, they vanish, and the truck is back on the road it knows. It drives off in another direction. After nav:save:New Mine the line becomes a road. More drives straighten it, the road that is used grows wider than a second one, nav:remove:here takes away the part of the second road around the truck, and nav:remove:latest the rest."></canvas></div></div>
+<style>.cbar{display:flex;gap:2.2%;align-items:center;background:#17181d;padding:2.1%;color:#fff;border-radius:0 0 4px 4px;aspect-ratio:1/.1244;text-align:left}.cbar code{flex:1;height:100%;display:flex;align-items:center;background:#050506;border:1px solid #6a7078;border-radius:5px;padding:0 3%;font:500 clamp(11px,.95vw,13px)/1 Inter,system-ui,sans-serif}.cbar b{width:17.6%;height:100%;display:flex;align-items:center;justify-content:center;background:#34383e;border-radius:5px;font:500 clamp(11px,.95vw,13px)/1 Inter,system-ui,sans-serif}@media(max-width:820px){.cbar code,.cbar b{font-size:clamp(11px,2.9vw,24px)}}</style>
+<div class="three">
+<figure><button class="shot" type="button"><img src="map.webp" width="1024" height="1024" alt="Map of recorded roads with Base, Gold Mine, Iron Mine, Terminal and a Supercharger" loading="lazy" decoding="async"><span class="cbar"><code>app:nav</code><b>Run</b></span></button><figcaption><h3>The map it drew</h3><p>Every grey line here was driven. White dots are saved places, the red one is a Supercharger.</p></figcaption></figure>
+<figure><button class="shot" type="button"><img src="preview.webp" width="1024" height="1024" alt="Route preview with a six minute and an eight minute route to Terminal" loading="lazy" decoding="async"><span class="cbar"><code>nav:Terminal</code><b>Run</b></span></button><figcaption><h3>Two ways to Terminal</h3><p>The fastest takes 6 minutes, the other 8. The card shows the battery on arrival, and adds a Supercharger stop if that would be under 10 %.</p></figcaption></figure>
+<figure><button class="shot live" type="button" id="ovb" aria-label="Switch the map view with nav:orientation"><canvas id="ov"></canvas></button><figcaption><h3>The whole route</h3><p>Press the picture to switch between this overview, heading up and north up. Leave the route and it finds a new one.</p><p id="ovC" aria-live="polite" style="font-weight:600">Route overview: the whole way at once.</p></figcaption></figure>
+</div></section>
+
+<section class="band" id="charging"><div class="head"><h2>You never have to think about charging</h2><p>The car plans the trip and decides how much charge it needs. If you don’t have a set trip, the semi will automatically suggest a charging stop when the battery begins to be low, and tell you when you are soon out of range to make it to a charger.</p></div>
+<style>.trip{background:#060708;color:#fff;border-radius:14px;padding:clamp(14px,2.2vw,28px);margin-bottom:clamp(36px,4.5vw,64px)}.trip canvas{display:block;width:100%;height:auto;aspect-ratio:1624/800;background:#000;border-radius:8px}.trip .now2{display:flex;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:20px}.trip .now2 p{font-size:clamp(18px,1.9vw,23px);line-height:1.4;font-weight:500;min-height:4.2em;max-width:44em;display:flex;align-items:center}.trip .now2 button{flex:none;min-height:44px;min-width:110px;padding:0 20px;border-radius:5px;border:1px solid #6a7078;background:#1c1e21;cursor:pointer}
+.legs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}.legs button{text-align:left;padding:12px 10px 10px;border:0;border-top:3px solid #34383e;background:none;cursor:pointer;color:#9aa1a9;display:grid;gap:2px;align-content:start}.legs b{font:600 clamp(22px,2.9vw,38px)/1.1 "Inter Tight",Inter,sans-serif;color:#c9ced6}.legs span{font-size:14px;line-height:1.35}.legs [aria-current=true]{border-color:#2f7bf0;color:#d5d8dc}.legs [aria-current=true] b{color:#fff}.legs .low b{color:#ffd650}.trip small{display:block;margin-top:16px;font-size:14px;color:#aeb3ba;max-width:92ch}
+@media(max-width:700px){.trip{padding:12px}.trip canvas{aspect-ratio:800/1624;max-height:88vh;object-fit:contain}.trip .now2{flex-wrap:wrap}.legs{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+<div class="trip" id="trip"><h3 style="font-size:clamp(24px,2.6vw,32px);margin-bottom:16px">It plans the charging stop for you</h3>
+<canvas id="tV" role="img" aria-label="Both truck screens during one long trip. The command nav:Terminal is typed. The map plans 180 km and expects 10 percent on arrival. Steep climbs, and then braking and speeding up, take more than planned: 9 percent, 8 percent, then under 8. It adds a Supercharger stop of 1 minute by itself. The card shows when the truck gets to the Supercharger and with how much battery. It charges to 39 percent, stops by itself, shows the way on to Terminal, and arrives with 13 percent."></canvas>
+<div class="now2"><p id="tC">Parked at the base with 80 % and 155 t. Type where you want to go.</p><button id="tP" type="button">Pause</button></div>
+<div class="legs" id="tG"></div>
+<small>The one thing you do yourself is press your charge button (<code>charge:toggle</code>) at the Supercharger.</small></div>
+<div class="two">
+<figure><button class="shot" type="button"><img src="chargeL.webp" width="1024" height="1024" alt="Left screen while charging, eight minutes remaining" loading="lazy" decoding="async"></button><figcaption><h3>Plugged in</h3><p>Minutes remaining, power, and what this stop has added so far, right where the speed usually is. Semis tell each other which stalls are taken.</p></figcaption></figure>
+<figure><button class="shot" type="button"><img src="low.webp" width="1024" height="1024" alt="Warning that the battery is very low" loading="lazy" decoding="async"></button><figcaption><h3>Nearly empty</h3><p>Warnings are kept for what matters. This one covers the map.</p></figcaption></figure>
+</div></section>
+
+<style>
+#range{background:#0b0c0e;color:#fff}.vs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,28px)}.pair img{mix-blend-mode:lighten;background:none}.pair h3{text-align:center;margin-bottom:6px}.pair p{text-align:center;color:#c3c7cc;margin:10px auto 0;font-size:15px}
+.load{padding:18px 0;border-top:1px solid #35393f}.load h3{font-size:17px;margin-bottom:10px}.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr);align-items:center;gap:10px;font-size:15px;min-height:30px}.bar i{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:600;white-space:nowrap}.bar i::before{content:"";width:calc(var(--w)*(100% - 4.6em));height:16px;background:#2f7bf0;flex:none}.bar.s i::before{background:#c9ced6}
+.load+p{font-size:15px;color:#c3c7cc;margin-top:6px}#range a{color:#8db8ff}@media(max-width:900px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="range"><div class="head"><h2>Long Range or Standard Range</h2><p>Two trucks, same software. Meet our two variants, the long range for long freight operations and standard range that will satisfy almost every mission you throw at it. Both are powerful, there is no bad semi, at least not made by us.</p></div>
+<div class="vs"><div class="pair">
+<div><h3>Long Range</h3><img src="truckL.webp" width="560" height="808" alt="Long Range tractor from above" loading="lazy" decoding="async"><img src="packL.webp" width="1568" height="680" alt="Long Range chassis with a long battery pack" loading="lazy" decoding="async"><p>18 batteries, 900 kWh<br>VIN SEMI01<b>L</b>0001</p></div>
+<div><h3>Standard Range</h3><img src="truckS.webp" width="560" height="808" alt="Standard Range tractor from above, shorter" loading="lazy" decoding="async"><img src="packS.webp" width="1568" height="680" alt="Standard Range chassis with a shorter battery pack" loading="lazy" decoding="async"><p>12 batteries, 600 kWh<br>VIN SEMI01<b>S</b>0001</p></div></div>
+<div><div id="bars"></div><p style="font-size:15px;color:#c3c7cc">Rated range on a full battery, worked out by the software from in game drive data.</p></div></div>
+<style>.loadgraph{margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,3vw,40px);border-top:1px solid #35393f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(24px,4vw,56px);align-items:center}.loadgraph h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}.loadgraph .now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.now div{border-top:4px solid #2f7bf0;padding-top:10px}.now div+div{border-color:#c9ced6}.now b{display:block;font:600 clamp(28px,3vw,38px)/1.1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}.now span,.loadgraph small{font-size:15px;color:#c3c7cc}.loadgraph svg{display:block;width:100%;height:clamp(260px,32vw,380px);touch-action:pan-y}.loadgraph text{font:14px Inter,system-ui,sans-serif;fill:#c3c7cc}.loadgraph text.v{fill:#fff;font-weight:600}.loadgraph label{margin:6px 54px 0 38px;display:grid;gap:4px;font-weight:600}.loadgraph input{width:100%;min-height:44px;margin:0;accent-color:#2f7bf0;cursor:pointer}@media(max-width:900px){.loadgraph{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="loadgraph"><div><h3>Hook up a load and the range follows</h3><p>The truck weighs itself. When a trailer goes on or comes off, or the cargo changes, the estimate moves to match, with nothing to set.</p>
+<div class="now"><div><b id="kmL">330 km</b><span>Long Range</span></div><div><b id="kmS">220 km</b><span>Standard Range</span></div></div><p style="margin-top:14px"><small id="use">95 t in all, 2.72 kWh/km</small></p></div>
+<div><svg id="lg" role="img" aria-label="Range on a full battery against trailer weight. Long Range falls from 450 km with no trailer to 320 km at 60 tonnes and 260 km at 115 tonnes. Standard Range falls from 300 km to 220 km and 170 km."></svg>
+<label for="tons"><span id="tl">Trailer 55 t</span><input id="tons" type="range" min="0" max="115" step="1" value="55"></label></div></div>
+</section>
+
+<style>.card{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-bottom:clamp(36px,4.5vw,64px)}.card .shot{cursor:default}.card canvas{border-radius:4px;aspect-ratio:1536/730}.card .hold{margin-top:20px}.card ul{list-style:none;margin:16px 0 0;padding:0}.card li{padding:8px 0;border-top:1px solid var(--line)}.card li span{color:var(--soft)}@media(max-width:900px){.card{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="energy"><div class="head"><h2>Know your range</h2><p>The projected range comes from what the truck really uses, and it drops the moment you hook up a heavy trailer.</p></div>
+<div class="card"><div class="shot"><canvas id="cV" role="img" aria-label="The small card on the map turning through its five views while the truck drives"></canvas></div>
+<div><h3>Five views in one corner</h3><p>The small card on the map turns with <code>bar:swipe</code>. Here with a full load, 155 tonnes.</p><ul><li>Consumption <span>and odometer</span></li><li>Projected range <span>over the last 100 km</span></li><li>Current Drive</li><li>Since Charge</li><li>Lifetime</li></ul><button id="cB" class="hold" type="button">Pause</button></div></div>
+<div class="two">
+<figure><button class="shot" type="button"><img src="energy.webp" width="1024" height="1024" alt="Energy app with projected range and consumption graphs" loading="lazy" decoding="async"></button><figcaption><h3>Energy</h3><p>Fully loaded at 155 tonnes, and still 239 km left 14 km after a full charge. It uses 3.56 kWh/km, only 0.06 from the rating. Green is below the rating, yellow above.</p></figcaption></figure>
+<figure><button class="shot" type="button"><img src="trips.webp" width="1024" height="1024" alt="Trips page with load and four trip totals" loading="lazy" decoding="async"></button><figcaption><h3>Trips</h3><p>Current Drive, Since Charge, Lifetime, and one trip you name yourself. On top, the load: 155 of 155 tonnes.</p></figcaption></figure>
+</div></section>
+
+<style>.night{background:#060708;color:#fff;border-radius:14px;padding:clamp(18px,2.6vw,34px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.15fr) minmax(0,1.25fr);gap:clamp(20px,3vw,44px);align-items:center;--z:0}.night .rig{position:relative;padding-top:21%}.night .rig img{position:relative;background:none;mix-blend-mode:lighten;filter:brightness(calc(1.15 - .6*var(--z)))}.night .rig i{position:absolute;top:0;width:34%;height:23.5%;background:linear-gradient(0deg,#fff6cfb0,#fff6cf00);clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);opacity:var(--l,1)}.night .rig i:nth-child(1){left:22.8%}.night .rig i:nth-child(2){left:38.7%}.night .rig i:nth-child(3){left:28.3%;width:38.9%;top:4%;height:19.5%;background:linear-gradient(0deg,#fff6cf5c,#fff6cf00);clip-path:polygon(19% 100%,81% 100%,100% 0,0 0)}
+.night .scrs{display:grid;gap:14px}.night .scrs img{border-radius:6px;box-shadow:0 0 0 1px #3b3f45;filter:brightness(calc(1 - .97*var(--z)))}.night .scrs{grid-template-columns:1fr 1fr}.night .scrs svg{grid-column:1/-1;width:100%;height:150px;display:block}.night text{font:13px Inter,system-ui,sans-serif;fill:#aeb3ba}
+#nK{font:600 clamp(54px,7vw,92px)/1 "Inter Tight",Inter,sans-serif}#nK small{font-size:.42em;font-weight:600;margin-left:.2em}#nS{font-size:18px;margin:10px 0 18px;min-height:3.1em}.night ul{list-style:none;margin:0;padding:0}.night li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #2a2e33;font-size:15px}.night li b{font-weight:600;text-align:right}.night li span{color:#c3c7cc}
+.life{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px clamp(24px,4vw,56px);align-items:center;margin-top:26px}.life h3{margin-bottom:10px}.life .bar i::before{background:var(--blue)}.life .bar.a i::before{background:#8a9099}.life button{min-height:44px;min-width:120px;padding:0 22px;border-radius:5px;border:1px solid var(--line);background:none;cursor:pointer}.life p{color:var(--soft);grid-column:1/-1}
+@media(max-width:980px){.night{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.night .pw{grid-column:1/-1}}@media(max-width:560px){.night{grid-template-columns:minmax(0,1fr)}.night .rig{width:52%;margin:auto;padding-top:10.9%}.life{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="asleep" style="padding-top:0"><div class="head"><h2>Efficient always</h2><p>Minimize the power loss while it’s not working. One minute after you leave the seat, the truck puts itself to sleep.</p></div>
+<div class="night" id="night"><div class="rig"><i></i><i></i><i></i><img src="truckL.webp" width="560" height="808" alt="The parked Semi from above, headlights on until you leave it" loading="lazy" decoding="async"></div>
+<div class="scrs"><img src="parkL.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async"><img src="map.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async"><svg id="nG" role="img" aria-label="Power use falls from 43 kW parked and awake to 11 kW asleep"></svg></div>
+<div class="pw"><div id="nK">43<small>kW</small></div><p id="nS">Parked and awake</p><ul id="nL"></ul></div></div>
+<div class="life"><div><h3>How long a full Long Range battery lasts, parked</h3><div class="bar a"><span>Awake</span><i style="--w:.246">21 hours</i></div><div class="bar"><span>Asleep</span><i style="--w:.96">82 hours</i></div></div><button id="nP" type="button">Pause</button><p>Both power figures were measured by the script in the truck itself. Sit down, or open a door with its button, and it wakes up again.</p></div></section>
+
+<section class="band red" id="service"><div class="head"><h2>Service mode opens the truck up</h2><p>A red frame and the VIN make it plain that you are looking behind the scenes.</p></div>
+<div class="two">
+<figure><button class="shot" type="button"><img src="battery.webp" width="1024" height="1024" alt="High voltage page with the battery, power and drive units" loading="lazy" decoding="async"></button><figcaption><h3>High voltage</h3><p>The pack, the charge port and both drive units on a drawing of the chassis, with the state of each.</p></figcaption></figure>
+<figure><button class="shot" type="button"><img src="service.webp" width="1024" height="1024" alt="Service page with drivetrain, vehicle, grip and measured acceleration" loading="lazy" decoding="async"></button><figcaption><h3>Service</h3><p>What the drivetrain is doing and why, what the truck weighs, and how long the script itself takes to run. At the bottom, how hard it pulls with each load, measured while you drive. Ours has only just started.</p></figcaption></figure>
+</div></section>
+
+<style>#fleet{background:#0b0c0e;color:#fff;--soft:#c3c7cc;--line:#34383e;--ink:#fff}#sharing{padding-top:0}.fleet{display:grid;gap:clamp(28px,4vw,52px)}.fleet figure{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:end}.fleet figcaption{margin:0}.fleet .shot{cursor:default}.fleet canvas{border-radius:4px;aspect-ratio:2/1}@media(max-width:820px){.fleet figure{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="fleet"><div class="head"><h2>Your fleet, on the wall at home</h2><p>A third script, Tesla Network, runs at your base and shows your trucks and nobody else’s.</p></div>
+<div class="fleet" id="fleetBox">
+<figure><div class="shot"><canvas id="fL" role="img" aria-label="The Live Vehicles list with four Semis. Two drive with a full load, their speed changing all the time. One charges from 61 to 74 percent and drives off, one leaves the Iron Mine for the base, and one arrives at the Supercharger and starts to charge."></canvas></div><figcaption><h3>Live Vehicles</h3><p>Who is driving, charging, parked or asleep, with speed, battery, range and odometer. You can send a truck a command from here.</p></figcaption></figure>
+<figure><div class="shot"><canvas id="fM" role="img" aria-label="The Live Map at the same moment: green arrows move along the roads between Base, Iron Mine, Terminal, Gold Mine and the Supercharger. An arrow turns white when its truck parks."></canvas></div><figcaption><h3>Live Map</h3><p>Trucks share the roads they learn, unless privacy is on. Adding a truck takes its VIN and its password; the VIN alone gives nothing.</p></figcaption></figure>
+</div><div class="fnote"><button id="fB" class="hold" type="button">Pause</button></div></section>
+
+<style>#sharing{background:#0b0c0e;color:#fff}.stage svg{display:block;width:100%;height:auto;aspect-ratio:1200/600}.stage text{font-family:Inter,system-ui,sans-serif;fill:#fff}.stage .cap{display:flex;gap:14px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.stage .cap p{font-size:clamp(17px,1.7vw,21px);font-weight:500;min-height:3.1em;flex:1 1 300px;display:flex;align-items:center}.stage button{min-height:44px;min-width:120px;padding:0 22px;border-radius:5px;border:1px solid #6a7078;background:#1c1e21;cursor:pointer}#sharing small{display:block;font-size:15px;color:#c3c7cc;max-width:80ch;margin-top:20px}.stage.n svg{aspect-ratio:400/560}</style>
+<section class="band" id="sharing"><div class="head"><h2>What one truck learn, all learn</h2><p>The trucks hand the information they have learned to a base. The base puts it together and sends it out to every Semi in reach.</p></div>
+<div class="stage"><svg id="sh" role="img" aria-label="Animation. Three trucks send their roads, and then their consumption in kWh per km, to a base. The base sends all the roads back out, adds the three consumption numbers together into an average, 2.72 kWh per km, and sends that to every truck, which works out its range again. Then the question: Wanna keep a secret? The command nav:privacy:on is typed. One truck drives a new road and saves New Mine, and its location, the new road and New Mine stay on that truck. The other two trucks then each drive a new road, and the base sends both roads to everyone, also to the truck with privacy on."><g id="shA"></g><g id="shB"></g></svg>
+<div class="cap"><p id="shC">Each truck knows only the roads it has driven itself.</p><button id="shP" type="button">Pause</button></div></div>
+<small>All three trucks weigh 95 t here, so their consumption can be compared. The battery percentage never changes from this, only the range in km. The fleet’s consumption gives a new truck a good range estimate from the first drive. After about 50 km alone, without a trailer, its own numbers take over. Other trucks never get your location, with privacy on or off; they only see that a charger stall is taken. Superchargers are always shared. Saved places are shared only if you turn that on with <code>nav:shareplaces:on</code>. Roads you shared before turning privacy on stay shared, and your own password-locked fleet map still shows your truck.</small></section>
+
+<style>.cmd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px)}.cmd h3{margin-bottom:12px}.cmd p{padding:9px 0;border-top:1px solid #fff5;display:grid;gap:1px}.cmd code{font-size:15px;font-weight:600}.cmd span{font-size:15px}@media(max-width:900px){.cmd{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.cmd{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band blue" id="cmdS"><div class="head"><h2>Drive it with commands</h2><p>Put them on the toolbar or on a button. A few of them:</p></div><div class="cmd" id="cmd"></div></section>
+
+<style>.need{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,40px)}.need div{border-top:3px solid var(--ink);padding-top:14px;display:grid;gap:6px;align-content:start}.need code{font-size:17px;font-weight:600}.need p{color:var(--soft)}@media(max-width:820px){.need{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.need{grid-template-columns:minmax(0,1fr)}}footer{padding:26px max(16px,calc((100vw - 1240px)/2),4vw) 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer p{max-width:90ch;margin:0 auto;text-align:center;text-wrap:balance}
+dialog{border:0;padding:0;background:#0a0b0c;max-width:96vw;max-height:96vh;border-radius:10px}dialog::backdrop{background:#000c}dialog img{width:auto;max-width:96vw;max-height:calc(96vh - 52px)}dialog button{display:block;width:100%;min-height:52px;border:0;background:#1c1e21;color:#fff;cursor:pointer}</style>
+<section class="band"><div class="head"><h2>What goes in the truck</h2><p>Two programmable blocks and two LCDs, named like this. The wheels, lights, doors, seat and remote control get names of the same kind, listed in the script.</p></div>
+<div class="need"><div><code>Semi_Computer1</code><p>Runs the truck: drive, brakes, lights, doors, charging and every command.</p></div><div><code>Semi_Computer2</code><p>Runs the map: roads, routes, energy and trips.</p></div><div><code>Semi_PanelL</code><p>The left screen.</p></div><div><code>Semi_PanelR</code><p>The right screen.</p></div></div></section>
+
+<style>
+.try{background:#000;color:#fff;overflow:hidden;padding-left:0;padding-right:0}.try .head{text-align:center;justify-items:center;padding:0 16px;margin-bottom:clamp(20px,2.4vw,34px)}
+.try .head{position:relative;z-index:1}.try .scr canvas{border-radius:6px;aspect-ratio:1;touch-action:manipulation;outline-offset:4px;user-select:none;-webkit-user-select:none}
+.try .scr canvas:focus-visible{outline:none}#dW{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#111;font-weight:600;padding:14px 26px;border-radius:5px;pointer-events:none;white-space:nowrap}#dW[hidden]{display:none}
+.line{position:relative;z-index:1;width:min(760px,94vw);margin:clamp(22px,2.6vw,36px) auto 0}.line form{display:flex;gap:10px}.line input{flex:1;height:56px;padding:0 18px;border-radius:7px;border:1px solid #6a7078;background:#050506;color:#fff;font:500 19px Inter,system-ui,sans-serif}.line input::placeholder{color:#9aa1a9}
+.line form button{width:112px;height:56px;border:0;border-radius:7px;background:#34383e;color:#fff;font-weight:600;font-size:18px;cursor:pointer;transition:background .25s}.line form button:hover{background:#4a5058}.line form button.hit{background:#1f6fe5}
+.line .told{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-top:14px;min-height:3.1em}.line .told p{font-size:17px}@media(max-width:700px){.line .told{flex-direction:column}.line .btns{justify-content:flex-start}}.btns{display:flex;flex-wrap:wrap;gap:10px;flex:none;justify-content:flex-end}#dK,#dZ{flex:none;min-height:44px;padding:0 18px;border-radius:5px;border:1px solid #8a9099;background:none;color:#fff;cursor:pointer}#dK[hidden]{display:none}#dZ{display:block;margin:20px auto 0}
+#pad{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center;margin:18px auto 0;width:min(900px,94vw)}#pad div{display:flex;gap:8px}#pad button{min-width:56px;height:56px;padding:0 14px;border-radius:8px;border:1px solid #565c64;background:#15171a;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;align-content:center;justify-items:center;line-height:1.15}#pad b{font-weight:600;font-size:18px}#pad span{font-size:13px;color:#c3c7cc}#pad button.on{background:#1a5fd0;border-color:#1a5fd0}#pad button.on span{color:#fff}
+#pad[hidden],#stick[hidden]{display:none}.tip{position:relative;z-index:1;width:min(560px,92vw);min-height:3.1em;margin:14px auto 0;text-align:center;font-size:16px;color:#fff}.tip+#stick{margin-top:8px}#stick{position:relative;z-index:1;width:min(210px,46vh);aspect-ratio:1;margin:20px auto 0;border-radius:50%;background:#15171a;border:1px solid #565c64;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#stick span{position:absolute;font-size:13px;color:#c3c7cc;pointer-events:none}#stick span:nth-of-type(1){top:9px;left:0;right:0;text-align:center}#stick span:nth-of-type(2){bottom:9px;left:0;right:0;text-align:center}#stick span:nth-of-type(3){left:11px;top:calc(50% - 10px)}#stick span:nth-of-type(4){right:11px;top:calc(50% - 10px)}#knob{--p:0deg;position:absolute;inset:0;margin:auto;width:36%;height:36%;border-radius:50%;background:radial-gradient(closest-side,#fff 84%,transparent 86%),conic-gradient(#3e7bff var(--p),transparent 0);transition:transform .12s;z-index:1}#stick.on #knob{transition:none}#stick.mid{border-color:#fff}
+#todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,2.4vw,36px);width:min(1160px,92vw);margin:clamp(30px,3.6vw,52px) auto 0}#todo button{text-align:left;border:0;border-top:1px solid #3b4047;background:none;padding:14px 0 18px;cursor:pointer;display:grid;gap:3px;align-content:start}#todo button:hover b{text-decoration:underline;text-underline-offset:4px}#todo b{font-weight:600;font-size:17px}#todo span{color:#c3c7cc;font-size:15px}#todo i{font-style:normal;font-weight:600;font-size:14px;color:#46f096;min-height:1.5em}#todo .done{border-color:#46f096}
+.try>small{display:block;max-width:86ch;margin:20px auto 0;padding:0 16px;color:#aeb3ba;font-size:14px;text-align:center}
+@media(max-width:900px){#todo{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.try .cab .r{order:0}.line form button{width:84px}#todo b{font-size:16px}}
+</style>
+<section class="band try" id="try"><div class="head"><h2>Now you drive</h2><p>This is an interactive demo of the software. You are parked at the base with 155 t. You can interact with the screens, use the keyboard, or type a command. When you click something on a screen, the argument you would use in the game shows up in the command bar.</p></div>
+<div class="cab" id="tryCab"><div class="scr l"><canvas id="dL" tabindex="0" role="application" aria-label="Left screen. Click Dang, Slam, Dump, Hill Hold, Light Test or Brake Test. Hold the Parking Brake box for three seconds."></canvas></div><div class="scr r"><canvas id="dR" tabindex="0" role="application" aria-label="Right screen with the map. Click the button at the top right to turn the map, or a place to go there."></canvas></div><div id="dW">Click to drive</div></div>
+<div class="line"><form id="dF"><input id="dI" aria-label="Command" placeholder="Command, like nav:Terminal" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="dG">Run</button></form><div class="told"><p id="dS" aria-live="polite">Start here: hold the Parking Brake box on the left screen for 3 seconds.</p><span class="btns"><button id="dK" type="button" hidden>Skip to the end of the drive</button></span></div></div>
+<div id="pad"><div><button type="button" data-k="a"><b>A</b><span>Left</span></button><button type="button" data-k="d"><b>D</b><span>Right</span></button></div><div><button type="button" data-k="w"><b>W</b><span>Drive</span></button><button type="button" data-k="s"><b>S</b><span>Brake, reverse</span></button><button type="button" data-k="space"><b>Space</b><span>Brake</span></button><button type="button" data-k="p"><b>P</b><span>Stop and park</span></button></div></div>
+<div id="stick" hidden role="application" aria-label="Push up to drive, down to brake or reverse, to the sides to steer. Hold the middle to brake, and for 3 seconds at a standstill to set or release the parking brake."><span>Drive</span><span>Brake, reverse</span><span>Left</span><span>Right</span><i id="knob"></i></div>
+<div id="todo">
+<button type="button" data-do="park" data-say="Hold the Parking Brake box on the left screen for 3 seconds, or press P."><b>Release the parking brake</b><span>Hold its box for 3 seconds</span><i></i></button>
+<button type="button" data-do="nav" data-c="nav:Terminal"><b>nav:Terminal</b><span>Plans the way and shows two roads</span><i></i></button>
+<button type="button" data-do="drive" data-say="Hold W. A and D steer. Up to 60 km/h it pulls as measured in the game with 155 t."><b>Drive off</b><span>Hold W, steer with A and D</span><i></i></button>
+<button type="button" data-do="turn" data-c="nav:orientation"><b>nav:orientation</b><span>Or click the button at the top right of the map</span><i></i></button>
+<button type="button" data-do="cruise" data-c="assist:cruise"><b>assist:cruise</b><span>Holds your speed, from 20 km/h. Or click the speed</span><i></i></button>
+<button type="button" data-do="ride" data-c="ride:dang"><b>ride:dang</b><span>Lowers the truck. Or click Dang, Slam or Dump</span><i></i></button>
+<button type="button" data-do="light" data-c="lights:test"><b>lights:test</b><span>Blinks one side at a time</span><i></i></button>
+<button type="button" data-do="charge" data-c="nav:charger"><b>nav:charger</b><span>Shows the way to the nearest Supercharger. Park there for the next tip</span><i></i></button>
+<button type="button" data-do="latch" data-say="Stand still and hold the latch for 3 seconds: the green dot on the truck, or the Latch box."><b>Let go of the trailer</b><span>Hold the green dot on the truck for 3 seconds. Again to take it back</span><i></i></button></div>
+<small>This is a simulation of how the script works in the game. It is made as close to the game as possible, so you can get familiar with the software and how to use it. After 30 seconds of driving it skips the middle of the trip, after 10 seconds without input it parks, after a minute it sleeps, and charging runs 15 times faster.</small>
+<button id="dZ" type="button">Reset demo</button></section>
+
+<style>.get{background:#000;color:#fff;text-align:center;padding-top:clamp(24px,4vw,56px)}.get .head{justify-items:center;margin-bottom:28px}.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:5px;background:#fff;color:#111;font-weight:600;text-decoration:none}.go:hover{background:#e4e6e9}</style>
+<section class="band get" id="get"><div class="head"><h2>Get the Semi</h2><p>It isn't out yet. Join the Semi project on Discord to follow it, ask questions and hear what comes next.</p></div>
+<a class="go" href="https://discord.gg/yZ72zbNhgD" target="_blank" rel="noopener">Join the Discord</a></section>
+
+<footer><p>Welcome to the Semi project. Not made by, or connected to, Tesla or Keen Software House. The figures in the pictures are made up for in game test drives. Be aware that text clarity can look different in game.</p></footer>
+<dialog id="big" aria-label="Enlarged picture"><img alt=""><button type="button">Close</button></dialog>
+
+<script>
+// tells every animation when to look again at whether it is on the screen: after scrolling, and now and then
+window.onLook=(()=>{const all=[];let asked=false;const go=()=>{asked=false;if(!document.hidden)all.forEach(f=>f())},soon=()=>{if(!asked){asked=true;requestAnimationFrame(go)}};addEventListener('scroll',soon,{passive:true,capture:true});addEventListener('resize',soon);setInterval(go,700);return f=>{all.push(f);soon()}})();
+</script>
+<script>{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=[['Parked','parkL','Parking brake engaged, trailer latched. The next turn is already waiting beside the speed.'],
+['Cruise','cruise','Cruise control holds 79 km/h, shown in blue under the speed limit. W goes faster for a while; S, Space or P ends it.'],
+['Door open','door','Set off with a door open and the truck warns you. Above 20 km/h it closes the door itself.'],
+['Reverse','reverse','The tail light turns white, on the screen and on the truck itself. The speed limit drops to 20 km/h.'],
+['Suspension','dump','Dump is the third of three ride heights, after Dang and Slam. Each has its own command, or step through them with one button.'],
+['Charging','chargeL','The time left and the power take the place of the speed.'],
+['No trailer','soloL','Unhook and the trailer is gone from the picture. The speed limit goes from 90 to 120 km/h.']];
+$('pick').innerHTML=S.map((s,i)=>`<button type="button" aria-pressed="${!i}">${s[0]}</button>`).join('');
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const all=[...$('pick').children],s=S[all.indexOf(b)];all.forEach(x=>x.setAttribute('aria-pressed',x===b));$('state').src=s[1]+'.webp';$('state').alt='Left screen, '+s[0].toLowerCase();$('say').innerHTML=`<h3>${s[0]}</h3><p>${s[2]}</p>`};
+
+const C=[['Navigate',['nav:Terminal','go to a saved place'],['nav:add:Iron Mine','add a stop on the way'],['nav:charger','nearest Supercharger'],['nav:stop','cancel the trip'],['nav:save:Base','save where you are'],['nav:orientation','change the map view']],
+['Drive',['assist:cruise','cruise control on or off'],['assist:cruise:+','5 km/h faster'],['ride:next','next ride height'],['door:left','open or close the door'],['tow:mode','for a Semi being towed']],
+['Display',['app:energy','the Energy app'],['app:trips','the Trips page'],['service:home','service mode'],['lights:test','walk-around light test'],['charge:80','set the charge limit']]];
+$('cmd').innerHTML=C.map(([h,...x])=>`<div><h3>${h}</h3>${x.map(([c,t])=>`<p><code>${c}</code><span>${t}</span></p>`).join('')}</div>`).join('');
+
+const G=[['Tractor alone, 40 t',450,300],['With a trailer, 100 t in all',320,220],['Fully loaded, 155 t',260,170]];
+$('bars').innerHTML=G.map(g=>`<div class="load"><h3>${g[0]}</h3>${[['Long Range',g[1],''],['Standard Range',g[2],'s']].map(b=>`<div class="bar ${b[2]}"><span>${b[0]}</span><i style="--w:${b[1]/450}">${b[1]} km</i></div>`).join('')}</div>`).join('');
+
+// range against load, the script's own rating: a straight line in kWh/km from the tractor alone (40 t) to fully loaded (155 t)
+const rate=t=>2+1.5*t/115,tons=$('tons'),lg=$('lg');let touched=false;
+const drawLoad=()=>{const t=+tons.value,w=lg.clientWidth,h=lg.clientHeight,x0=46,x1=w-62,y0=h-44,y1=14,X=v=>x0+(x1-x0)*v/115,Y=k=>y0-(y0-y1)*k/500,P=kwh=>Array.from({length:116},(_,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(kwh/rate(i)).toFixed(1)).join('');
+const km=[900,600].map(e=>e/rate(t)),mark=(k,c)=>`<circle cx="${X(t)}" cy="${Y(k)}" r="7" fill="${c}" stroke="#0b0c0e" stroke-width="3"/>`;
+lg.innerHTML=[0,100,200,300,400,500].map(k=>`<path d="M${x0} ${Y(k)}H${x1}" stroke="${k?'#24282d':'#5a6068'}"/><text x="${x0-8}" y="${Y(k)+5}" text-anchor="end">${k}</text>`).join('')
++[0,20,40,60,80,100].map(v=>`<text x="${X(v)}" y="${y0+20}" text-anchor="middle">${v}</text>`).join('')+`<text x="${x0}" y="${h-4}">Trailer and cargo, tonnes</text><text x="${x0+30}" y="${y1+17}">km</text>`
++`<path d="${P(600)}" fill="none" stroke="#c9ced6" stroke-width="3"/><path d="${P(900)}" fill="none" stroke="#2f7bf0" stroke-width="3"/><text class="v" x="${x1+8}" y="${Y(900/3.5)+1}">260 km</text><text class="v" x="${x1+8}" y="${Y(600/3.5)+9}">170 km</text>`
++`<path d="M${X(t)} ${y1}V${y0}" stroke="#fff" stroke-dasharray="3 4" opacity=".7"/>`+mark(km[1],'#c9ced6')+mark(km[0],'#2f7bf0');
+$('kmL').textContent=Math.round(km[0]/10)*10+' km';$('kmS').textContent=Math.round(km[1]/10)*10+' km';$('use').textContent=`${40+t} t in all, ${rate(t).toFixed(2)} kWh/km`;$('tl').textContent=t?`Trailer ${t} t`:'No trailer'};
+tons.oninput=()=>{touched=true;drawLoad()};
+const at=e=>{touched=true;const b=lg.getBoundingClientRect();tons.value=Math.round((e.clientX-b.left-46)/(b.width-108)*115);drawLoad()};
+lg.onpointermove=e=>{if(e.pointerType=='mouse')at(e)};lg.onpointerdown=at;
+new ResizeObserver(drawLoad).observe(lg);
+if(!still){const first=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;first.disconnect();const t0=performance.now(),step=n=>{if(touched)return;const p=Math.min(1,(n-t0)/2600),q=p<.6?Math.sin(p/.6*Math.PI/2)*115:115-60*(p-.6)/.4;tons.value=Math.round(q);drawLoad();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.6});first.observe(lg)}
+
+const d=$('big');document.querySelectorAll('button.shot:not(.live)').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),o=d.querySelector('img');o.src=i.src;o.alt=i.alt;d.showModal()});
+d.onclick=()=>d.close();
+}</script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// the sharing animation: everything on the stage is worked out from the time t alone
+const sh=$('sh'),A=$('shA'),B=$('shB'),
+// the animation always runs at its own speed. It only waits a little when a step is done, so its line can be read: [when, seconds]
+WAIT=[[.89,1.7],[3.79,1],[7.05,1.2],[9.68,1.2],[12.79,.7],[12.8,1.1],[15.95,2.5]],END=41.5+WAIT.reduce((a,w)=>a+w[1],0);let held=0;
+const story=c=>{held=0;for(const [at,w] of WAIT){if(c<=at)return c;if(c<at+w){held=c-at;return at}c-=w}return c},
+// what is still settling when a wait begins goes on to its end during the wait
+on=(t,at)=>t<at?t:t>at?99:at+held;
+const ROAD={a:'M5 50C20 46 25 30 40 32',b:'M40 32C55 34 60 14 80 9',c:'M40 32C48 46 62 53 94 47',d:'M24 39C23 27 14 25 10 11',e:'M51.5 28.8C53 20 45 15 46 6',n:'M63 20C70 30 78 27 88 29'};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),ease=p=>p<.5?2*p*p:1-2*(1-p)*(1-p),mix=(p,q,k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];
+const EFF=['2.79','2.63','2.74'],PCT=[82,64,45],KM=PCT.map((p,i)=>[p*9/EFF[i],p*9/2.72].map(Math.round)),KNOWS=['a','b','c'];let Lz,clock=0,last=0,running=false,userPaused=false;
+const layout=()=>{const n=sh.clientWidth<640;sh.parentNode.classList.toggle('n',n);Lz=n?{W:400,H:560,cw:122,ch:232,mw:108,mh:74,base:[200,104],bw:170,bh:150,y:426,xs:[68,200,332],f:14,ic:58}:{W:1200,H:600,cw:270,ch:234,mw:246,mh:112,base:[600,112],bw:300,bh:196,y:474,xs:[200,600,1000],f:17,ic:86};
+sh.setAttribute('viewBox',`0 0 ${Lz.W} ${Lz.H}`);A.innerHTML=Lz.xs.map((x,i)=>`<rect x="${x-Lz.cw/2}" y="${Lz.y-Lz.ch/2}" width="${Lz.cw}" height="${Lz.ch}" rx="10" fill="#15171a" stroke="#3b4047"/><image href="semi-icon.png" x="${x-Lz.cw/2+7}" y="${Lz.y+Lz.ch/2-(n?118:64)}" width="${Lz.ic}" height="${Lz.ic*.6}" style="image-rendering:pixelated"/>`).join('')
++`<rect x="${Lz.base[0]-Lz.bw/2}" y="${Lz.base[1]-Lz.bh/2}" width="${Lz.bw}" height="${Lz.bh}" rx="10" fill="#10264a" stroke="#2f7bf0"/>`;frame()};
+// each road measured once, as 61 points, then only looked up (measuring it for every picture was far too slow)
+const PTS={};for(const k in ROAD){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',ROAD[k]);const L=e.getTotalLength();PTS[k]=Array.from({length:61},(_,i)=>{const q=e.getPointAtLength(L*i/60);return[q.x,q.y]})}
+const pt=(k,p)=>{const v=cl(p)*60,i=Math.min(59,Math.floor(v));return mix(PTS[k][i],PTS[k][i+1],v-i)};
+const path=(k,x,y,w,h,p,col,sw)=>p<=0?'':`<polyline points="${Array.from({length:25},(_,q)=>{const u=pt(k,p*q/24);return(x+u[0]*w/100).toFixed(1)+','+(y+u[1]*h/60).toFixed(1)}).join(' ')}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const txt=(x,y,s,f,o='')=>`<text x="${x}" y="${y}" font-size="${f}" ${o}>${s}</text>`,pill=(p,s,col,f,o=1)=>{const w=s.length*f*.58+f*1.3,h=f*1.75;return`<g opacity="${o}"><rect x="${p[0]-w/2}" y="${p[1]-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${col}"/>${txt(p[0],p[1]+f*.36,s,f,'text-anchor="middle" font-weight="600"')}</g>`};
+const blend=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join()+')',fresh=(k,x,y,w,h,t,a,b,to)=>{const p=ease(seg(t,a,b)),q=seg(t,b+.35,b+1.5);return p<=0?'':(q<1?`<g opacity="${.35*(1-q)}">${path(k,x,y,w,h,p,'#7fb0ff',11)}</g>`:'')+path(k,x,y,w,h,p,blend([127,176,255],to,q),3)};
+const road=(p,k)=>`<g transform="translate(${p[0]-22} ${p[1]-14})"><rect width="44" height="28" rx="5" fill="#0b0c0e" stroke="#fff"/><path transform="translate(4 2) scale(.36 .4)" d="${ROAD[k]}" fill="none" stroke="#7fb0ff" stroke-width="7"/></g>`;
+const lock=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 -2V-7a6 6 0 0 1 12 0v5" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="-9" y="-3" width="18" height="14" rx="3" fill="#fff"/></g>`;
+const CAP=[[0,'Each truck knows only its own roads and its own consumption.'],[.9,'They send the roads they have driven to the base.'],[3.8,'They send their consumption too: how many kWh each kilometre costs.'],[7.2,'The base sends all the roads out to every truck.'],[9.7,'It adds the consumption numbers together and finds the average.'],[12.8,'Then it sends the average back out to every truck.'],[14.4,'Each truck works out its range again. The battery is the same, but now it knows better how far it goes.'],[16.4,'Privacy is one command.'],[21.4,'The truck drives a new road and saves New Mine.'],[24.2,'Its location, the new road and New Mine stay on the truck.'],[30.1,'Meanwhile, the other two drive new roads and share them.'],[34.8,'The base sends them to everyone, also the truck with privacy on.'],[37.9,'It keeps its secret and still learns from the others.']];
+// a consumption figure on its way: what it is, and the number
+const use=(p,v,n,h='Consumption')=>{const w=n?86:120,g=n?34:44;return`<g transform="translate(${p[0]-w/2} ${p[1]-g/2})"><rect width="${w}" height="${g}" rx="7" fill="#101b2e" stroke="#3a6bb5"/>${txt(w/2,n?13:17,h,n?10:12.5,'text-anchor="middle" fill="#a9c8ff"')}${txt(w/2,n?27:35,v,n?12:15,'text-anchor="middle" font-weight="500"')}</g>`};
+let onShow='';const frame=()=>{const t=story(clock),u=t-7.4,{xs,y,cw,ch,mw,mh,base,bw,bh,f}=Lz,n=Lz.W==400,top=i=>[xs[i],y-ch/2],bot=[base[0],base[1]+bh/2],from=i=>n?[base[0]+(i-1)*50,bot[1]]:[base[0]+(i-1)*90,bot[1]];let o='';
+const priv=u>=13.2;
+xs.forEach((x,i)=>{const live=priv&&i==2?'#5a6068':'#2f7bf0';o+=`<path d="M${top(i)}L${from(i)}" stroke="${live}" stroke-width="2" stroke-dasharray="3 7" opacity=".7"/>`});
+// maps: the base's and each truck's
+const bm=[base[0]-(n?78:140),base[1]-bh/2+(n?34:40)],bW=n?156:280,bH=n?74:108;
+'abc'.split('').forEach((k,j)=>{o+=path(k,...bm,bW,bH,ease(seg(t,2.4+j*.35,3.1+j*.35)),'#fff',3)});
+o+=fresh('d',...bm,bW,bH,u,26.3,27,[255,255,255])+fresh('e',...bm,bW,bH,u,26.8,27.5,[255,255,255]);
+o+=txt(base[0]-bw/2+12,base[1]-bh/2+f*1.5,'Base',f*1.1,'font-weight="600"');
+{const got=EFF.filter((_,i)=>t>5.5+i*.6),yb=base[1]+bh/2-(n?10:14),xl=base[0]-bw/2+12,cx=base[0],cy=base[1]+(n?4:10),gap=n?55:98,F=n?18:29,s0=n?14:19;
+if(t>12.9)o+=txt(xl,yb-(n?16:0),'Fleet average',n?12:15,'fill="#a9c8ff"')+txt(n?xl:xl+112,yb,'2.72 kWh/km',s0,'font-weight="600"');
+else if(got.length)o+=txt(xl,yb-(n?16:0),'Consumption',n?12:15,`fill="#a9c8ff" opacity="${1-seg(t,9.7,10)}"`);
+// the numbers leave their row, line up as a sum, and run together into the average
+const co=Math.min(seg(t,9.7,10.2),1-seg(t,12.8,13.2));if(co>0)o+=`<rect x="${base[0]-bw/2+2}" y="${base[1]-bh/2+(n?28:36)}" width="${bw-4}" height="${bh-(n?30:38)}" rx="8" fill="#10264a" opacity="${co}"/>`;
+if(t<12)got.forEach((v,i)=>{const a=1-seg(on(t,7.05),5.5+i*.6,6.6+i*.6),p=ease(seg(t,9.8,10.6)),q=ease(seg(t,11.3,11.9)),w0=s0*1.07,x=(n?xl+i*46:xl+112+i*58)+w0,X=mix([x,yb],[cx+(i-1)*gap*(1-q),cy+F*.36],p);o+=txt(X[0],X[1],v,s0+a*(n?4:7)+(F-s0)*p,`font-weight="600" text-anchor="middle" opacity="${1-seg(t,11.75,12)}"`)});
+const pl=seg(t,10.5,10.8)*(1-seg(t,11.3,11.55));if(pl>0)o+=[-.5,.5].map(k=>txt(cx+k*gap,cy+F*.34,'+',F*.9,`text-anchor="middle" fill="#7fb0ff" opacity="${pl}"`)).join('')+txt(cx,cy+F*.36+(n?26:42),'added together, divided by 3',n?12:16,`text-anchor="middle" fill="#a9c8ff" opacity="${pl}"`);
+const av=seg(t,11.75,12.05)*(1-seg(t,12.8,13.1));if(av>0){const z=1+.35*(1-seg(t,11.75,12.3));o+=`<circle cx="${cx}" cy="${cy}" r="${(n?20:36)+seg(t,11.75,12.6)*(n?40:60)}" fill="none" stroke="#7fb0ff" stroke-width="3" opacity="${1-seg(t,11.75,12.6)}"/>`+txt(cx,cy+F*.5,'2.72',F*1.6*z,`text-anchor="middle" font-weight="600" opacity="${av}"`)+txt(cx,cy+F*.5+(n?22:36),'kWh/km, fleet average',n?12:16,`text-anchor="middle" fill="#a9c8ff" opacity="${av}"`)}}
+xs.forEach((x,i)=>{const mx=x-mw/2,my=y-ch/2+8,sec=priv&&i==2;o+=`<rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="5" fill="#050506"/>`;
+'abc'.split('').forEach(k=>{o+=path(k,mx,my,mw,mh,k==KNOWS[i]?ease(seg(clock,.1,1.5)):ease(seg(on(t,9.68),8.7+i*.15,9.6+i*.15)),k==KNOWS[i]?'#fff':'#a9b4c4',3)});
+if(u>22.8)['d','e'].forEach((k,j)=>{const own=i==j,a=own?22.9+j*.5:29,b=own?24.5+j*.5:29.8,p=ease(seg(u,a,b)),q=pt(k,p);o+=fresh(k,mx,my,mw,mh,u,a,b,[169,180,196]);if(own&&p<1)o+=`<circle cx="${mx+q[0]*mw/100}" cy="${my+q[1]*mh/60}" r="${n?5:7}" fill="#7fb0ff" stroke="#fff" stroke-width="2"/>`});
+const tx=n?x-cw/2+9:x-cw/2+Lz.ic+22,ty=y+ch/2,done=t>14.4,hot=done?1-seg(t,16,17.2):0;if(hot)o+=`<rect x="${tx-7}" y="${ty-(n?57:78)}" width="${n?cw-6:160}" height="${n?53:73}" rx="6" fill="#1f6fe5" opacity="${hot*.4}"/>`;
+o+=txt(tx,ty-(n?64:88),'SEMI 0'+(i+1),f,'font-weight="600"')+txt(x+cw/2-(n?9:12),ty-(n?25:88),'95 t',n?12:14,'text-anchor="end" fill-opacity=".75"');
+// the battery: what is in it stays, how far it goes is worked out again with the fleet's consumption
+{const k=ease(seg(t,14.4,15.5)),km=Math.round(KM[i][0]+(KM[i][1]-KM[i][0])*k),dk=KM[i][1]-KM[i][0],da=Math.min(seg(t,14.6,15.2),1-seg(t,u<9?16:15.9,16.6)),bx=n?x+cw/2-(n?53:0):x-cw/2+10,by=ty-(n?74:100);
+o+=`<rect x="${bx}" y="${by}" width="${n?18:26}" height="${n?10:14}" rx="2" fill="none" stroke="#c9ced6" stroke-width="1.5"/><rect x="${bx+(n?18:26)}" y="${by+(n?3:4)}" width="2" height="${n?4:6}" fill="#c9ced6"/><rect x="${bx+2}" y="${by+2}" width="${(n?14:22)*PCT[i]/100}" height="${n?6:10}" fill="#46f09b"/>`+txt(bx+(n?22:33),by+(n?9:12.5),PCT[i]+'%',n?11:15,'font-weight="600"');
+o+=txt(tx,ty-(n?43:59),km+' km range',n?13:18,'font-weight="600"')+(da>0?txt(n?x+cw/2-9:tx+148,ty-(n?43:59),(dk>0?'+':'\u2212')+Math.abs(dk),n?12:15,`text-anchor="end" font-weight="600" fill="${dk>0?'#46f09b':'#ffd650'}" opacity="${da}"`):'')}
+o+=txt(tx,ty-(n?25:34),done?'Fleet average':'Consumption',n?12:14,'fill-opacity=".75"')+txt(tx,ty-(n?9:13),(done?'2.72':EFF[i])+' kWh/km',n?14:17,'font-weight="600"');
+if(i==2&&u>14){const p=ease(seg(u,14.2,16.2)),q=pt('n',p),X=mx+q[0]*mw/100,Y=my+q[1]*mh/60;o+=path('n',mx,my,mw,mh,p,blend([255,90,79],[169,180,196],seg(u,21.5,22.8)),3);if(p>=1)o+=`<circle cx="${X}" cy="${Y}" r="${n?4:6}" fill="#fff"/>`+txt(mx+mw-6,Y+(n?15:22),'New Mine',n?12:14,'text-anchor="end" paint-order="stroke" stroke="#050506" stroke-width="5"');else o+=`<circle cx="${X}" cy="${Y}" r="${n?5:7}" fill="#ff5a4f" stroke="#fff" stroke-width="2"/>`}
+if(sec)o+=`<rect x="${x-cw/2-7}" y="${y-ch/2-7}" width="${cw+14}" height="${ch+14}" rx="15" fill="none" stroke="#fff" stroke-width="2.5"/>`+lock(x+cw/2-(n?18:22),y+ch/2-(n?100:28),n?.95:1.25)});
+// up to the base, then out to all
+xs.forEach((x,i)=>{let p=seg(t,1+i*.35,2.5+i*.35);if(p>0&&p<1)o+=road(mix(top(i),from(i),ease(p)),KNOWS[i]);
+p=seg(t,3.9+i*.6,5.6+i*.6);if(p>0&&p<1)o+=use(mix(top(i),from(i),ease(p)),EFF[i]+' kWh/km',n);
+p=seg(t,7.3,8.8);if(p>0&&p<1)o+=KNOWS.filter((_,j)=>j!=i).map((k,j)=>{const m=mix(from(i),top(i),ease(p));return road([m[0]+(j?26:-26),m[1]],k)}).join('');
+p=seg(t,12.9,14.5);if(p>0&&p<1){const m=mix(from(i),top(i),ease(p));if(n)m[0]=xs[i]+(1-i)*4;else m[0]+=(i-1)*50*(1-ease(p));o+=use(m,'2.72 kWh/km',n,'Fleet average')}});
+[7.1,7.7,12.8,13.4].forEach(d=>{const p=seg(t,d,d+1.3);if(p>0&&p<1)o+=`<circle cx="${base[0]}" cy="${bot[1]}" r="${20+p*(n?170:300)}" fill="none" stroke="#7fb0ff" stroke-width="2" opacity="${(1-p)*.6}"/>`});
+// the secret: three things try to leave and stop at the edge of the truck
+[['Location',16.9],['New road',18.4],['New Mine',19.9]].forEach(([s,a])=>{const p=seg(u,a,a+1.5);if(p<=0||p>=1)return;const k=p<.4?ease(p/.4):p<.62?1:1-ease((p-.62)/.38),m=mix([xs[2],y-ch/2+30],[xs[2],y-ch/2-(n?34:34)],k);if(n)m[0]=Math.min(m[0],350);o+=pill(m,s,p>.36?'#c4281f':'#50565e',f,cl(p*8)*cl((1-p)*8));if(p>.36&&p<.7)o+=`<path d="M${xs[2]-cw/2} ${y-ch/2-7}H${xs[2]+cw/2}" stroke="#ff5a4f" stroke-width="6" stroke-linecap="round"/>`});
+// a road from another truck still comes in, privacy or not
+['d','e'].forEach((k,j)=>{const p=seg(u,24.7+j*.5,26.3+j*.5);if(p>0&&p<1)o+=road(mix(top(j),from(j),ease(p)),k)});
+{const p=seg(u,27.6,29.1);if(p>0&&p<1)[['e'],['d'],['d','e']].forEach((ks,i)=>{const m=mix(from(i),top(i),ease(p));ks.forEach((k,j)=>{o+=road([m[0]+(ks.length>1?(j?26:-26):0),m[1]],k)})});[0,.6].forEach(d=>{const p=seg(u,27.4+d,28.7+d);if(p>0&&p<1)o+=`<circle cx="${base[0]}" cy="${bot[1]}" r="${20+p*(n?170:300)}" fill="none" stroke="#7fb0ff" stroke-width="2" opacity="${(1-p)*.6}"/>`})}
+// the question and the command
+const v=Math.min(seg(u,8.8,9.4),1-seg(u,13.5,14));if(v>0){const T='nav:privacy:on',k=Math.floor(seg(u,11,12.6)*T.length),run=u>12.9&&u<13.3,W=Lz.W,cy=Lz.H/2,fw=n?360:620,fh=n?52:64,x0=(W-fw)/2,f2=n?17:24,r2=n?70:104;
+o+=`<g opacity="${v}"><rect width="${W}" height="${Lz.H}" fill="#0b0c0e" opacity=".93"/>${txt(W/2,cy-(n?46:58),'Wanna keep a secret?',n?33:62,'text-anchor="middle" font-weight="600"')}<g opacity="${seg(u,10.4,10.9)}"><rect x="${x0}" y="${cy}" width="${fw-r2-10}" height="${fh}" rx="7" fill="#050506" stroke="#6a7078" stroke-width="1.5"/>${txt(x0+16,cy+fh/2+f2*.36,T.slice(0,k)+(Math.floor(t*2)%2&&!run?'|':''),f2,'font-weight="500"')}<rect x="${x0+fw-r2}" y="${cy}" width="${r2}" height="${fh}" rx="7" fill="${run?'#1f6fe5':'#34383e'}"/>${txt(x0+fw-r2/2,cy+fh/2+f2*.36,'Run',f2,'text-anchor="middle" font-weight="600"')}</g></g>`}
+if(o!==onShow)B.innerHTML=onShow=o;const c=CAP.filter(q=>q[0]<=t).pop()[1];if($('shC').textContent!=c)$('shC').textContent=c};
+let drawn=0;const loop=now=>{if(!running)return;requestAnimationFrame(loop);if(now-drawn<30)return;drawn=now;clock=(clock+Math.max(0,Math.min(.1,(now-last)/1000)))%END;last=now;frame()};   // about 30 pictures a second
+const runIt=on=>{if(on==running)return;running=on;$('shP').textContent=on?'Pause':'Play';if(on){last=performance.now();requestAnimationFrame(loop)}};
+$('shP').onclick=()=>{userPaused=running;runIt(!running)};
+new ResizeObserver(layout).observe(sh);
+if(still){clock=24;userPaused=true;$('shP').textContent='Play'}
+// plays while a good part of it is on the screen. Checked by itself, not only when the browser says so
+const seen=()=>{const r=sh.getBoundingClientRect(),v=Math.min(innerHeight,r.bottom)-Math.max(0,r.top);return v>Math.min(r.height,innerHeight)*.25};
+const check=()=>{if(!userPaused)runIt(seen())};onLook(check);check();
+}
+</script>
+<script>
+{
+// the sleep animation: awake and parked, a minute passes, everything switches off, and the power falls from 43 to 11 kW
+const $=i=>document.getElementById(i),box=$('night'),g=$('nG'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,END=15,FALL=6,DONE=9.2;
+const ROWS=[['Lights and cameras','On','Off',6],['Both screens','On','Off',6.4],['Wheels and gyroscopes','On','Off',6.9],['Antenna','2000 m','300 m',7.4],['Doors','Open','Closed and locked',8.6]];
+$('nL').innerHTML=ROWS.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');const cells=[...$('nL').querySelectorAll('b')];
+const cl=v=>Math.max(0,Math.min(1,v)),smooth=v=>v*v*(3-2*v),fall=t=>smooth(cl((t-FALL)/(DONE-FALL))),kw=t=>43-32*fall(t);
+let t=0,last=0,on=false,held=false;
+let onShow='';const draw=()=>{const f=fall(t),wake=smooth(cl((t-14.2)/.8));box.style.setProperty('--z',(smooth(cl((t-FALL)/1.4))*(1-wake)).toFixed(3));
+const k=t>14.2?11+32*wake:kw(t);$('nK').firstChild.data=Math.round(k);
+box.style.setProperty('--l',(t<2?1:Math.max(0,1-(t-2)/.3,t>14.4?(t-14.4)/.4:0)).toFixed(2));
+$('nS').textContent=t<2?'Parked and awake':t<FALL?`Nobody in the seat. Asleep in ${Math.max(0,Math.ceil(60*(1-(t-2)/(FALL-2))))} s`:t<DONE?'Falling asleep':t<14.2?'Asleep, using a quarter of the power':'You sit down, and it wakes';
+ROWS.forEach((r,i)=>{const z=t>=r[3]&&t<14.4,s=z?r[2]:r[1];if(cells[i].textContent!=s)cells[i].textContent=s;cells[i].style.color=z?'#46f09b':''});
+const w=g.clientWidth,h=g.clientHeight,x0=30,x1=w-6,y0=h-22,y1=12,X=v=>x0+(x1-x0)*v/14.2,Y=v=>y0-(y0-y1)*v/50,T=Math.min(t,14.2);let p='';for(let q=0;q<=T+.001;q+=.1)p+=(q?'L':'M')+X(q).toFixed(1)+' '+Y(kw(q)).toFixed(1);
+const pic=[0,25,50].map(v=>`<path d="M${x0} ${Y(v)}H${x1}" stroke="${v?'#1d2024':'#5a6068'}"/><text x="${x0-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')+`<text x="${x0}" y="${h-4}">kW, from parked to asleep</text>`+(p?`<path d="${p}L${X(T).toFixed(1)} ${y0}L${x0} ${y0}Z" fill="#2f7bf0" opacity=".22"/><path d="${p}" fill="none" stroke="#2f7bf0" stroke-width="3"/><circle cx="${X(T)}" cy="${Y(kw(T))}" r="5" fill="#fff"/>`:'');if(pic!==onShow)g.innerHTML=onShow=pic};
+let drawn=0;const loop=n=>{if(!on)return;requestAnimationFrame(loop);if(n-drawn<30)return;drawn=n;t=(t+Math.max(0,Math.min(.1,(n-last)/1000)))%END;last=n;draw()};
+const run=v=>{if(v==on)return;on=v;$('nP').textContent=v?'Pause':'Play';if(v){last=performance.now();requestAnimationFrame(loop)}};
+$('nP').onclick=()=>{held=on;run(!on)};
+if(still){t=12;held=true;$('nP').textContent='Play'}
+new ResizeObserver(draw).observe(g);
+const check=()=>{if(held)return;const r=box.getBoundingClientRect(),v=Math.min(innerHeight,r.bottom)-Math.max(0,r.top);run(v>Math.min(r.height,innerHeight)*.25)};
+onLook(check);check();
+}
+</script>
+<script src="semi.js"></script>
+<script src="show.js"></script></body></html>
